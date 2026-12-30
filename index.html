@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moaaz Heibah — Portfolio</title>
+<meta name="description" content="Moaaz Heibah — Architect, Brander, Creator, Designer.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;600&family=IBM+Plex+Sans+Arabic:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--ink:#000;--paper:#fff;--mute:#6b6b6b;--line:#e4e4e4}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:Jost,"IBM Plex Sans Arabic",system-ui,sans-serif;font-weight:300;line-height:1.6}
+  html[lang=ar] body{font-family:"IBM Plex Sans Arabic",Jost,system-ui,sans-serif}
+  html[lang=en] [data-l=ar], html[lang=ar] [data-l=en]{display:none!important}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  :focus-visible{outline:2px solid currentColor;outline-offset:4px}
+
+  nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+  .brand{font-weight:600;letter-spacing:.3em;direction:ltr;white-space:nowrap}
+  .menu{display:flex;gap:28px;align-items:center;font-size:.92rem}
+  .menu a:hover{text-decoration:underline;text-underline-offset:6px}
+  button{font:inherit;background:none;border:1px solid var(--ink);color:var(--ink);padding:3px 14px;cursor:pointer}
+  button:hover{background:var(--ink);color:var(--paper)}
+
+  .hero{background:var(--ink);color:var(--paper)}
+  .hero .wrap{min-height:calc(100vh - 64px);display:grid;grid-template-columns:1fr auto;align-items:center;gap:48px;padding-top:56px;padding-bottom:56px}
+  h1{font-weight:600;font-size:clamp(2.6rem,8vw,6.2rem);line-height:1;letter-spacing:.04em;text-transform:uppercase}
+  html[lang=ar] h1{letter-spacing:0;line-height:1.25}
+  .roles{list-style:none;margin-top:32px;font-size:clamp(1.1rem,2.6vw,1.7rem);letter-spacing:.35em;line-height:1.9}
+  html[lang=ar] .roles{letter-spacing:0}
+  .portrait{width:clamp(150px,24vw,300px);aspect-ratio:1;border-radius:50%;object-fit:cover;filter:grayscale(1);border:1px solid #444}
+
+  section{padding:96px 0}
+  section+section{border-top:1px solid var(--line)}
+  h2{font-weight:400;font-size:.85rem;letter-spacing:.4em;text-transform:uppercase;color:var(--mute);margin-bottom:40px}
+  html[lang=ar] h2{letter-spacing:0;font-size:1.05rem}
+  .quote{font-size:clamp(1.4rem,3.4vw,2.4rem);line-height:1.45;max-width:24ch}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:64px}
+  .three article{border-top:1px solid var(--ink);padding-top:20px}
+  h3{font-weight:600;font-size:1.15rem;margin-bottom:8px}
+  .three p{color:var(--mute)}
+  .more{display:inline-block;margin-top:16px;border-bottom:1px solid var(--ink)}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{display:block}
+  .cover{background:var(--ink);aspect-ratio:3009/2354;overflow:hidden}
+  .cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+  .card:hover img{scale:1.06}
+  .card span{display:block;margin-top:10px;font-size:.95rem}
+
+  .job{display:grid;grid-template-columns:200px 1fr 1fr;gap:24px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .job time{color:var(--mute);font-size:.9rem;direction:ltr;unicode-bidi:isolate}
+  html[lang=ar] .job time{text-align:right}
+  .job b{font-weight:600}
+  details summary{cursor:pointer;padding:22px 0;text-decoration:underline;text-underline-offset:6px}
+
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+  .cols ul{list-style:none}
+  .cols li{padding:6px 0}
+  .cols small{display:block;color:var(--mute);font-size:.88rem}
+
+  footer{background:var(--ink);color:var(--paper);padding:96px 0 48px}
+  footer h2{color:#999}
+  .big{display:block;font-size:clamp(1.5rem,5vw,3.4rem);margin-bottom:12px;overflow-wrap:anywhere}
+  .big:hover{text-decoration:underline}
+  .links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:48px;border-top:1px solid #333;padding-top:28px}
+  .links a:hover{text-decoration:underline}
+  bdi{direction:ltr;unicode-bidi:isolate}
+
+  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.three,.cols{grid-template-columns:1fr}.job{grid-template-columns:1fr;gap:2px}}
+  @media(max-width:640px){
+    .menu a{display:none}
+    .hero .wrap{grid-template-columns:1fr;min-height:0;gap:32px}
+    .portrait{order:-1;width:140px}
+    .grid{grid-template-columns:1fr}
+    section{padding:64px 0}
+  }
+
+  /* ---------- motion layer ---------- */
+  body{overflow-x:hidden}
+  #bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--ink);transform-origin:left;transform:scaleX(0);z-index:10}
+
+  .hero{position:relative;overflow:hidden;isolation:isolate;
+    --x:70%;--y:40%}
+
+  .line{display:block;overflow:hidden}
+  .line>i{display:block;font-style:normal;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+  .line+.line>i{animation-delay:.15s}
+  h1 .line:last-child>i{color:transparent;-webkit-text-stroke:2px #fff;transition:color .4s}
+  h1:hover .line:last-child>i{color:#fff}
+  @keyframes rise{from{transform:translateY(110%) rotate(4deg)}}
+  .roles li{animation:slide .7s both;transition:letter-spacing .3s,transform .3s}
+  .roles li:nth-child(1){animation-delay:.5s}.roles li:nth-child(2){animation-delay:.65s}.roles li:nth-child(3){animation-delay:.8s}.roles li:nth-child(4){animation-delay:.95s}
+  .roles li:hover{transform:translateX(16px)}
+  html[dir=rtl] .roles li:hover{transform:translateX(-16px)}
+  @keyframes slide{from{opacity:0;transform:translateX(-40px)}}
+
+  .orbit{position:relative;justify-self:center;padding:36px;animation:float 6s ease-in-out infinite}
+  .orbit svg{position:absolute;inset:0;width:100%;height:100%;fill:#fff;animation:spin 18s linear infinite;direction:ltr}
+  .orbit text{font:600 7.4px Jost,sans-serif;letter-spacing:.24em}
+  .orbit .portrait{display:block}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes float{50%{transform:translateY(-16px)}}
+
+  .marquee{direction:ltr;overflow:hidden;white-space:nowrap;border-block:2px solid var(--ink);padding:14px 0;font-weight:600;font-size:clamp(1.6rem,4vw,3rem);text-transform:uppercase}
+  .marquee div{display:inline-block;animation:run 30s linear infinite}
+  .marquee.back div{animation-direction:reverse}
+  .marquee.dark{background:var(--ink);color:var(--paper)}
+  .marquee.outline{color:transparent;-webkit-text-stroke:1px var(--ink)}
+  .tilt{transform:rotate(-2deg) scale(1.04);margin:28px 0;position:relative;z-index:2}
+  @keyframes run{to{transform:translateX(-50%)}}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:72px 24px;text-align:center}
+  .stats b{display:block;font-weight:600;font-size:clamp(3rem,10vw,7rem);line-height:1}
+  .stats small{color:var(--mute);font-size:1rem}
+
+  .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px}
+  .filters button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+  .grid{perspective:1000px}
+  .card{transform-style:preserve-3d;transition:transform .25s,opacity .25s;animation:pop .5s both}
+  .card[hidden]{display:none}
+  @keyframes pop{from{opacity:0;scale:.85}}
+  .cover{position:relative;box-shadow:0 0 0 rgba(0,0,0,0);transition:box-shadow .3s}
+  .cover::after{content:"↗";position:absolute;right:16px;bottom:10px;color:#fff;font-size:2rem;opacity:0;transform:translate(-12px,12px);transition:.3s}
+  .card:hover .cover{box-shadow:0 24px 40px rgba(0,0,0,.35)}
+  .card:hover .cover::after{opacity:1;transform:none}
+
+  .job{transition:background .25s,color .25s,padding .25s;padding-inline:12px}
+  .job:hover{background:var(--ink);color:var(--paper);padding-inline:28px}
+  .job:hover time{color:#bbb}
+
+  .rv{opacity:0;translate:0 48px;transition:opacity .7s,translate .7s cubic-bezier(.2,.8,.2,1)}
+  .rv.in{opacity:1;translate:none}
+
+  /* paint the stroke under the fill so overlapping glyph contours stay hidden */
+  h1 .line:last-child>i,.marquee.outline{paint-order:stroke fill;-webkit-text-stroke-width:3px}
+  h1 .line:last-child>i{color:var(--ink)}
+  .marquee.outline{color:var(--paper)}
+  html,body,main{overflow-x:clip}
+  @media(max-width:640px){.stats{grid-template-columns:1fr}.plan{width:130%}.orbit{order:-1}}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .rv{opacity:1;translate:none}
+  }
+
+  /* ---------- accent colour and layout ---------- */
+  :root{--acc:#ebeb5c}
+  ::selection{background:var(--acc);color:#000}
+  #bar{background:var(--acc);height:4px}
+  h1 .line:last-child>i,h1:hover .line:last-child>i{color:var(--acc);-webkit-text-stroke:0}
+  .hero .wrap{min-height:min(calc(100vh - 64px),680px)}
+  .roles li:hover{color:var(--acc)}
+  .orbit svg{fill:var(--acc)}
+  .marquee.tilt{background:var(--acc);color:#000;border-color:#000}
+  .stats b{background:linear-gradient(transparent 68%,var(--acc) 68% 90%,transparent 90%);width:max-content;margin:0 auto 8px;padding:0 8px}
+  h2::before{content:"";display:inline-block;width:28px;height:8px;background:var(--acc);margin-inline-end:12px}
+  .menu a:hover,.more:hover{text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:4px}
+  .filters button[aria-pressed=true],button:hover{background:var(--acc);border-color:var(--ink);color:#000}
+  .three article{border-top-width:4px}
+  .three article:hover{border-top-color:var(--acc)}
+  .job:hover time,.big:hover,.links a:hover,footer h2{color:var(--acc)}
+  .cover::after{color:var(--acc)}
+  .grid{grid-template-columns:repeat(4,1fr);gap:24px 16px}
+  .grid.all .card:first-child{grid-column:span 2}
+  .grid.all .card:first-child .cover{aspect-ratio:2.65}
+  .grid.all .card:first-child img{object-fit:contain;translate:0 15%!important;transform:scale(1.5)!important}
+  .card span{font-size:.92rem;line-height:1.35}
+  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:640px){
+    .wrap{padding-inline:18px}
+    .hero .wrap{min-height:0;text-align:center;justify-items:center;gap:20px;padding-block:32px 48px}
+    .roles{margin-top:20px}
+    .roles li:hover{transform:none}
+    .grid{grid-template-columns:repeat(2,1fr);gap:18px 10px}
+    .grid.all .card:first-child .cover{height:auto;aspect-ratio:2}
+    .card span{font-size:.8rem}
+    .stats{grid-template-columns:repeat(3,1fr);gap:8px;padding:48px 12px}
+    .stats b{font-size:2.6rem}
+    .stats small{font-size:.75rem;line-height:1.4;display:block}
+    .filters{gap:8px}
+    .big{font-size:1.35rem}
+  }</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top">A.S.Q.A.S.Z.</a>
+  <div class="menu">
+    <a href="#work"><span data-l="en">Work</span><span data-l="ar">الأعمال</span></a>
+    <a href="#about"><span data-l="en">About</span><span data-l="ar">عني</span></a>
+    <a href="#experience"><span data-l="en">Experience</span><span data-l="ar">الخبرات</span></a>
+    <a href="#contact"><span data-l="en">Contact</span><span data-l="ar">تواصل</span></a>
+    <button id="lang" type="button">عربي</button>
+  </div>
+</div></nav>
+
+<div id="bar"></div>
+<header class="hero" id="top">
+<div class="wrap">
+  <div>
+    <h1><span data-l="en"><span class="line"><i>Moaaz</i></span><span class="line"><i>Heibah</i></span></span><span data-l="ar"><span class="line"><i>معاذ</i></span><span class="line"><i>هيبة</i></span></span></h1>
+    <ul class="roles">
+      <li><span data-l="en">Architect</span><span data-l="ar">معماري</span></li>
+      <li><span data-l="en">Brander</span><span data-l="ar">صانع هويات</span></li>
+      <li><span data-l="en">Creator</span><span data-l="ar">صانع محتوى</span></li>
+      <li><span data-l="en">Designer</span><span data-l="ar">مصمم</span></li>
+    </ul>
+  </div>
+  <div class="orbit">
+    <svg viewBox="0 0 200 200" aria-hidden="true"><path id="ring" fill="none" d="M100 100m-90 0a90 90 0 1 1 180 0a90 90 0 1 1-180 0"/><text><textPath href="#ring" textLength="560">ARCHITECT • BRANDER • CREATOR • DESIGNER •</textPath></text></svg>
+    <img class="portrait" alt="Moaaz Heibah" src="https://pps.services.adobe.com/api/profile/C9A252D04EE069100A490D4C@AdobeID/image/5cf91d2d-6a21-4af6-befd-c29ecf0663e1/276">
+  </div>
+</div></header>
+
+<main>
+<div class="marquee tilt dark" data-words="Architecture|Branding|Film|Design|Events|Photography"></div>
+
+<div class="wrap stats">
+  <div class="rv"><b><bdi><span data-count="16">16</span>+</bdi></b><small><span data-l="en">years of work, since 2010</span><span data-l="ar">سنة شغل، من 2010</span></small></div>
+  <div class="rv"><b><bdi data-count="19">19</bdi></b><small><span data-l="en">projects on Behance</span><span data-l="ar">مشروع على Behance</span></small></div>
+  <div class="rv"><b><bdi data-count="3">3</bdi></b><small><span data-l="en">countries: Saudi Arabia, Egypt, UAE</span><span data-l="ar">دول: السعودية ومصر والإمارات</span></small></div>
+</div>
+<section id="work"><div class="wrap">
+  <h2><span data-l="en">Selected work</span><span data-l="ar">مشاريع مختارة</span></h2>
+  <div class="filters" id="filters">
+    <button type="button" data-f="all" aria-pressed="true"><span data-l="en">All</span><span data-l="ar">الكل</span></button>
+    <button type="button" data-f="brand" aria-pressed="false"><span data-l="en">Brands</span><span data-l="ar">هويات</span></button>
+    <button type="button" data-f="food" aria-pressed="false"><span data-l="en">Food &amp; hospitality</span><span data-l="ar">مطاعم وضيافة</span></button>
+    <button type="button" data-f="event" aria-pressed="false"><span data-l="en">Events</span><span data-l="ar">فعاليات</span></button>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <h2><span data-l="en">About</span><span data-l="ar">عني</span></h2>
+  <p class="quote"><span data-l="en">Architecture and graphic design are two sides of the same coin.</span><span data-l="ar">العمارة والتصميم الجرافيكي وجهان لعملة واحدة.</span></p>
+  <div class="three">
+    <article>
+      <h3><span data-l="en">Architecture</span><span data-l="ar">العمارة</span></h3>
+      <p><span data-l="en">Building a functional and sustainable society through architectural elements.</span><span data-l="ar">بناء مجتمع عملي ومستدام من خلال العناصر المعمارية.</span></p>
+      <a class="more" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1K55YiykQIyxhwTl6Kj68DAdF2lT5p3r1/view"><span data-l="en">View work</span><span data-l="ar">شاهد الأعمال</span></a>
+    </article>
+    <article>
+      <h3><span data-l="en">Branding</span><span data-l="ar">الهوية البصرية</span></h3>
+      <p><span data-l="en">Identities, campaigns and events, from the first concept to the final application.</span><span data-l="ar">هويات وحملات وفعاليات، من الفكرة الأولى حتى التطبيق النهائي.</span></p>
+      <a class="more" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1BeAE1YhpESX_0jY43x6AZCsSQzukJCa7/view"><span data-l="en">View work</span><span data-l="ar">شاهد الأعمال</span></a>
+    </article>
+    <article>
+      <h3><span data-l="en">Film</span><span data-l="ar">صناعة الأفلام</span></h3>
+      <p><span data-l="en">Filmmaking with a passion for cinematography and sound editing.</span><span data-l="ar">صناعة أفلام بشغف للتصوير السينمائي ومونتاج الصوت.</span></p>
+      <a class="more" target="_blank" rel="noopener" href="https://www.youtube.com/@moaazYahyaHeibah"><span data-l="en">Watch on YouTube</span><span data-l="ar">شاهد على يوتيوب</span></a>
+    </article>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <h2><span data-l="en">Experience</span><span data-l="ar">الخبرات</span></h2>
+  <div id="jobs"></div>
+  <details><summary><span data-l="en">Earlier roles</span><span data-l="ar">خبرات سابقة</span></summary><div id="older"></div></details>
+</div></section>
+
+<section><div class="wrap cols">
+  <div>
+    <h2><span data-l="en">Education</span><span data-l="ar">التعليم</span></h2>
+    <ul>
+      <li><span data-l="en">Umm Al-Qura University</span><span data-l="ar">جامعة أم القرى</span><small><span data-l="en">Architectural Engineering</span><span data-l="ar">الهندسة المعمارية</span> · <bdi>2014–2021</bdi></small></li>
+      <li><span data-l="en">KFUPM</span><span data-l="ar">جامعة الملك فهد للبترول والمعادن</span><small><span data-l="en">Architectural Engineering studies</span><span data-l="ar">دراسة الهندسة المعمارية</span> · <bdi>2009–2014</bdi></small></li>
+      <li>UGREEN<small><span data-l="en">Diploma, Sustainability Studies</span><span data-l="ar">دبلوم دراسات الاستدامة</span> · <bdi>2021</bdi></small></li>
+    </ul>
+  </div>
+  <div>
+    <h2><span data-l="en">Skills &amp; tools</span><span data-l="ar">المهارات والأدوات</span></h2>
+    <ul>
+      <li><span data-l="en">Architecture · Modeling · Graphic design · Photography · Web design · Team leadership</span><span data-l="ar">العمارة · النمذجة · التصميم الجرافيكي · التصوير · تصميم المواقع · قيادة الفرق</span></li>
+      <li><bdi>Illustrator · InDesign · Photoshop · Premiere Pro · After Effects · Autodesk</bdi></li>
+      <li><bdi>Claude · ChatGPT · Gemini · Magnific AI</bdi></li>
+    </ul>
+  </div>
+  <div>
+    <h2><span data-l="en">Languages</span><span data-l="ar">اللغات</span></h2>
+    <ul>
+      <li><span data-l="en">Arabic</span><span data-l="ar">العربية</span><small><span data-l="en">Native</span><span data-l="ar">اللغة الأم</span></small></li>
+      <li><span data-l="en">English</span><span data-l="ar">الإنجليزية</span><small><span data-l="en">Full professional</span><span data-l="ar">إتقان مهني كامل</span></small></li>
+      <li><span data-l="en">French</span><span data-l="ar">الفرنسية</span><small><span data-l="en">Elementary</span><span data-l="ar">مبتدئ</span></small></li>
+    </ul>
+  </div>
+</div></section>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <h2><span data-l="en">Let's work</span><span data-l="ar">خلّينا نشتغل سوا</span></h2>
+  <a class="big" href="mailto:arch.moaaz.h@gmail.com"><bdi>arch.moaaz.h@gmail.com</bdi></a>
+  <a class="big" href="https://wa.me/966547641801" target="_blank" rel="noopener"><bdi>+966 5 4764 1801</bdi></a>
+  <a class="big" href="https://wa.me/201220009089" target="_blank" rel="noopener"><bdi>+20 122 000 9089</bdi></a>
+  <div class="links">
+    <a target="_blank" rel="noopener" href="https://www.behance.net/asqasz">Behance</a>
+    <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/asqasz/">LinkedIn</a>
+    <a target="_blank" rel="noopener" href="https://www.youtube.com/@moaazYahyaHeibah">YouTube</a>
+    <a target="_blank" rel="noopener" href="https://instagram.com/asqaszceo">Instagram</a>
+    <a target="_blank" rel="noopener" href="https://about.me/asqasz">about.me</a>
+  </div>
+</div></footer>
+
+<script>
+const CDN='https://mir-s3-cdn-cf.behance.net/projects/';
+const A='.Y3JvcCwzMDA5LDIzNTQsMTQsMA.png', B='.Y3JvcCw2NTgwLDUxNDYsMCwzMg.png';
+// [gallery path, English, Arabic, cover]
+const work=[
+ ['249102573/Rqiip-Feasibility-Study','Rqiip · Feasibility Study','رقيب · دراسة جدوى','max_808_webp/fc68da249102573'+A],
+ ['224568759/AUTOVILLE-','Autoville','اوتوڤيل','max_808_webp/2f9a26224568759'+A],
+ ['234740515/MEM-Boulevard-','MEM Boulevard','ميم بوليفارد','max_808_webp/1fec52234740515'+A],
+ ['125781629/SND-91-Colors-91','Saudi National Day 91','ألوان هوية اليوم الوطني 91','max_808_webp/47bd97125781629'+B],
+ ['234730963/ICCA-Congress-2025','ICCA Congress 2025','مؤتمر ICCA 2025','max_808_webp/d5da74234730963'+A],
+ ['234732791/RAKAZ-AMNE-','Rakaz Amne','ركاز أمني','max_808_webp/780e82234732791'+A],
+ ['204557163/il-Nilo-','il Nilo','النيلو','max_808_webp/0d34c2204557163'+B],
+ ['204556833/ABELA-TSE-','Abela TSE','أبيلا للقطارات','max_808_webp/7a39b4204556833'+B],
+ ['234734723/VIP-Event-Plan-SDC','VIP Event Plan · SDC','خطة فعالية كبار الشخصيات · SDC','max_808_webp/09241e234734723'+A],
+ ['234741681/il-Catering-By-il-Nilo','il Catering','il Catering','max_808_webp/1b84b9234741681'+A],
+ ['204556599/9-Pyramids-Lounge-','9 Pyramids Lounge','٩ بيراميدز لاونج','max_808_webp/7e949c204556599'+B],
+ ['204556117/AB-Group-','AB Group','أحمد البدوي','max_808_webp/40b7bb204556117'+B],
+ ['204555571/The-Palm-Walk-','The Palm Walk','ممشى ذا بالم','808/5b89e6204555571'+B],
+ ['203335295/Leo-Brand-','Leo','هوية ليو','808/e744ab203335295'+B],
+ ['203334275/Fara-Identity-','Farra','هوية فرّة','808/c84426203334275'+B],
+ ['203328049/OjA-Brand-','OjA','هوية أوجا','808/684f4c203328049'+B],
+ ['203115247/Sidamo-Cafe-','Sidamo Cafe','سيدامو كافيه','808/28827f203115247'+B],
+ ['202881985/Branding-ADSS-','ADSS','علامة ADSS التجارية','808/929973202881985'+B],
+ ['13112601/Ferrari-Showroom-','Ferrari Showroom','معرض فيراري','808/a35a7513112601'+B]
+];
+// [from, to, company, role EN, role AR]
+const jobs=[
+ ['2022','now','il Nilo','Co-Founder, Brand Manager','شريك مؤسس ومدير العلامة التجارية'],
+ ['2025','2026','Ali Alkhajeh Developments','Creative Director','مدير إبداعي'],
+ ['2024','2025','WOTN','Events Concept Developer','مطوّر مفاهيم الفعاليات'],
+ ['2023','2024','The Palm Walk','Marketing Manager','مدير تسويق'],
+ ['2023','2024','Ali Alkhajeh Advocates','Creative Director','مدير إبداعي'],
+ ['2022','2023','ADSS Health','Brand Director','مدير العلامة التجارية'],
+ ['2022','2023','SamSamouy Ltd.','Creative Director','مدير إبداعي'],
+ ['2016','2022','ASQASZ Production','CEO & Creative Director','الرئيس التنفيذي والمدير الإبداعي']
+];
+const older=[
+ ['2021','2022','Autoville','Marketing Manager','مدير تسويق'],
+ ['2021','2021','KAUST','Creative Consultant','مستشار إبداعي'],
+ ['2021','2021','Luxury Carts','Marketing Executive','تنفيذي تسويق'],
+ ['2020','2021','Brund','Chief Marketing Officer','مدير التسويق التنفيذي'],
+ ['2020','2021','Brund','Senior Graphic Designer','مصمم جرافيك أول'],
+ ['2020','2020','4th Square Media','Head of Branding and Design','رئيس قسم الهوية والتصميم'],
+ ['2018','2021','Al Arabiya News Channel','Freelance Videographer','مصور فيديو مستقل'],
+ ['2016','2018','KAUST','Project Team Leader, SEC STEAM Event','قائد فريق المشروع'],
+ ['2014','2020','General Authority for the Care of the Two Holy Mosques','Senior Graphic Designer','مصمم جرافيك أول'],
+ ['2013','2017','Prasarana Malaysia Berhad','Station Supervisor (seasonal)','مشرف محطة (موسمي)'],
+ ['2015','2015','Wadi Makkah','Architect Intern','متدرب معماري'],
+ ['2010','2016','Honian Store','Sound Engineer and Video Editor','مهندس صوت ومونتير']
+];
+const bi=(en,ar)=>`<span data-l="en">${en}</span><span data-l="ar">${ar}</span>`;
+// logo box inside each cover, in % : left right top bottom (used to centre and enlarge it)
+const box=('20 80 33 47,15 85 33 47,27 73 23 56,33 66 16 64,37 63 21 59,23 77 27 53,24 75 25 60,23 76 27 59,27 73 22 59,36 63 20 59,'+
+ '32 67 16 66,31 68 16 63,17 83 33 52,20 80 27 54,27 71 20 62,25 74 23 57,35 65 16 64,33 66 16 65,32 67 16 63').split(',').map(s=>s.split(' ').map(Number));
+document.getElementById('grid').innerHTML=work.map(([p,en,ar,img],i)=>{
+  const [l,r,t,b]=box[i], s=Math.min(1.7,76/(r-l),66/(b-t));
+  const fit=`translate:${s*(50-(l+r)/2)}% ${s*(50-(t+b)/2)}%;transform:scale(${s})`;
+  // the 3009px originals are light enough to use; the 6580px ones are not
+  const src=img.endsWith(A)?img.replace('max_808_webp','original'):img;
+  return `<a class="card" target="_blank" rel="noopener" href="https://www.behance.net/gallery/${p}"><div class="cover"><img loading="lazy" decoding="async" alt="${en}" style="${fit}" src="${CDN+src}"></div>${bi(en,ar)}</a>`;
+}).join('');
+const row=([f,t,c,en,ar])=>`<div class="job"><time>${f===t?f:f+' — '+(t==='now'?bi('Present','الآن'):t)}</time><b><bdi>${c}</bdi></b><div>${bi(en,ar)}</div></div>`;
+document.getElementById('jobs').innerHTML=jobs.map(row).join('');
+document.getElementById('older').innerHTML=older.map(row).join('');
+
+const btn=document.getElementById('lang');
+function setLang(l){
+  document.documentElement.lang=l;
+  document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  btn.textContent=l==='ar'?'English':'عربي';
+}
+setLang(new URLSearchParams(location.search).has('ar')?'ar':'en');
+btn.addEventListener('click',()=>setLang(document.documentElement.lang==='ar'?'en':'ar'));
+
+const $$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// moving bands: content is doubled so the loop has no seam
+$$('.marquee').forEach(m=>{
+  const s=(m.dataset.words.split('|').join(' ✦ ')+' ✦ ').repeat(2);
+  m.innerHTML=`<div>${s}</div><div>${s}</div>`.replace('</div><div>','');
+});
+
+// project filters
+const food=/il-Nilo|il-Catering|Sidamo|Pyramids|Palm-Walk/, events=/AUTOVILLE|SND-91|ICCA|VIP-Event/;
+const cards=$$('.card');
+document.getElementById('grid').classList.add('all');
+cards.forEach(c=>c.dataset.cat=food.test(c.href)?'food':events.test(c.href)?'event':'brand');
+$$('#filters button').forEach(b=>b.onclick=()=>{
+  $$('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.getElementById('grid').classList.toggle('all',b.dataset.f==='all');
+  cards.forEach(c=>{c.hidden=b.dataset.f!=='all'&&c.dataset.cat!==b.dataset.f;c.classList.add('in')});
+});
+
+// reveal on scroll + counting numbers
+if(!calm){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting) return;
+    io.unobserve(e.target); e.target.classList.add('in');
+    const n=e.target.querySelector('[data-count]'); if(!n) return;
+    const end=+n.dataset.count; let t0;
+    requestAnimationFrame(function step(t){t0??=t;const p=Math.min((t-t0)/1200,1);n.textContent=Math.round(end*p);if(p<1)requestAnimationFrame(step)});
+  }),{threshold:.15});
+  $$('h2,.quote,.three article,.job,.cols>div,.stats>div,.big').forEach(el=>{el.classList.add('rv');io.observe(el)});
+}
+const bar=document.getElementById('bar');
+addEventListener('scroll',()=>bar.style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight)||0})`,{passive:true});
+</script>
+</body>
+</html>
