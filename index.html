@@ -6,6 +6,14 @@
 <title>Moaaz Heibah — Portfolio</title>
 <meta name="description" content="Moaaz Heibah — Architect, Brander, Creator, Designer.">
 <link rel="icon" href="logo.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Moaaz Heibah | Architect &amp; Brand Designer">
+<meta property="og:description" content="Architecture, branding and film work for clients in Saudi Arabia, Egypt and the UAE.">
+<meta property="og:url" content="https://asqasz.github.io/portfolio/">
+<meta property="og:image" content="https://asqasz.github.io/portfolio/share.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;600&family=IBM+Plex+Sans+Arabic:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
@@ -207,6 +215,17 @@
   .job:hover{padding-inline:12px}
   .rv{translate:0 16px;transition:opacity .4s var(--out),translate .4s var(--out);transition-delay:calc(var(--d,0)*60ms)}
   ::view-transition-group(*){animation-duration:.35s;animation-timing-function:var(--out)}
+  #burger{display:none}
+  @media(max-width:640px){
+    .menu{gap:10px}
+    #burger{display:grid;place-content:center;gap:6px;width:42px;height:34px;padding:0}
+    #burger i{display:block;width:18px;height:2px;background:currentColor;transition:transform .2s cubic-bezier(.22,1,.36,1)}
+    #burger[aria-expanded=true] i:first-child{transform:translateY(4px) rotate(45deg)}
+    #burger[aria-expanded=true] i:last-child{transform:translateY(-4px) rotate(-45deg)}
+    nav.open .menu a{display:block;position:absolute;left:0;right:0;top:calc(64px + var(--n)*52px);height:52px;padding:0 18px;line-height:52px;font-size:1.1rem;background:var(--paper);border-bottom:1px solid var(--line);animation:drop .25s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--n)*40ms)}
+    nav.open .menu a:active{background:var(--acc)}
+  }
+  @keyframes drop{from{opacity:0;translate:0 -8px}}
 </style>
 </head>
 <body>
@@ -218,7 +237,7 @@
     <a href="#about"><span data-l="en">About</span><span data-l="ar">عني</span></a>
     <a href="#experience"><span data-l="en">Experience</span><span data-l="ar">الخبرات</span></a>
     <a href="#contact"><span data-l="en">Contact</span><span data-l="ar">تواصل</span></a>
-    <button id="lang" type="button">عربي</button>
+    <button id="lang" type="button">عربي</button><button id="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
   </div>
 </div></nav>
 
@@ -443,6 +462,13 @@ if(!calm){
   }),{threshold:.15});
   $$('h2,.quote,.three article,.job,.cols>div,.stats>div,.big,.card').forEach(el=>{el.classList.add('rv');io.observe(el)});
 }
+// phone menu
+const nav=document.querySelector('nav'), burger=document.getElementById('burger');
+const menu=open=>{nav.classList.toggle('open',open);burger.setAttribute('aria-expanded',open)};
+burger.onclick=()=>menu(!nav.classList.contains('open'));
+$$('.menu a').forEach((a,i)=>{a.style.setProperty('--n',i);a.addEventListener('click',()=>menu(false))});
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+document.addEventListener('click',e=>{if(!nav.contains(e.target))menu(false)});
 const bar=document.getElementById('bar');
 addEventListener('scroll',()=>bar.style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight)||0})`,{passive:true});
 </script>
