@@ -424,6 +424,7 @@ function setLang(l){
   document.documentElement.lang=l;
   document.documentElement.dir=l==='ar'?'rtl':'ltr';
   btn.textContent=l==='ar'?'English':'عربي';
+  document.querySelectorAll('a[download]').forEach(a=>a.setAttribute('href',l==='ar'?'Moaaz-Heibah-CV-AR.pdf':'Moaaz-Heibah-CV.pdf'));
 }
 setLang(new URLSearchParams(location.search).has('ar')?'ar':'en');
 btn.addEventListener('click',()=>setLang(document.documentElement.lang==='ar'?'en':'ar'));
