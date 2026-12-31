@@ -185,7 +185,29 @@
     .stats small{font-size:.75rem;line-height:1.4;display:block}
     .filters{gap:8px}
     .big{font-size:1.35rem}
-  }</style>
+  }
+  /* ---------- motion rules: one signature moment, everything else quiet ---------- */
+  :root{--out:cubic-bezier(.22,1,.36,1);--fast:.16s}
+  .line>i{animation:none}
+  html[lang=ar] .line>i{animation:rise .7s var(--out) both}
+  .line b{display:inline-block;font-weight:inherit;animation:rise .7s var(--out) both;animation-delay:calc(var(--i)*45ms)}
+  @keyframes rise{from{transform:translateY(110%)}}
+  .roles li{animation-duration:.45s;transition:transform var(--fast) var(--out),color var(--fast)}
+  .roles li:nth-child(1){animation-delay:.45s}.roles li:nth-child(2){animation-delay:.51s}.roles li:nth-child(3){animation-delay:.57s}.roles li:nth-child(4){animation-delay:.63s}
+  @keyframes slide{from{opacity:0;transform:translateX(-16px)}}
+  .orbit{animation:none}
+  .orbit svg{animation-duration:40s}
+  .marquee div{animation-duration:45s}
+  .grid{perspective:none}
+  .card{animation:none;transform-style:flat}
+  .cover,.card:hover .cover{box-shadow:none}
+  .cover img{transition:scale .25s var(--out)}
+  .card:active,button:active{scale:.97}
+  .job{transition:background var(--fast),color var(--fast)}
+  .job:hover{padding-inline:12px}
+  .rv{translate:0 16px;transition:opacity .4s var(--out),translate .4s var(--out);transition-delay:calc(var(--d,0)*60ms)}
+  ::view-transition-group(*){animation-duration:.35s;animation-timing-function:var(--out)}
+</style>
 </head>
 <body>
 
@@ -396,10 +418,19 @@ const cards=$$('.card');
 document.getElementById('grid').classList.add('all');
 cards.forEach(c=>c.dataset.cat=food.test(c.href)?'food':events.test(c.href)?'event':'brand');
 $$('#filters button').forEach(b=>b.onclick=()=>{
+  const apply=()=>{
   $$('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   document.getElementById('grid').classList.toggle('all',b.dataset.f==='all');
   cards.forEach(c=>{c.hidden=b.dataset.f!=='all'&&c.dataset.cat!==b.dataset.f;c.classList.add('in')});
+  };
+  // cards glide to their new places (browsers without View Transitions just switch)
+  if(calm||!document.startViewTransition) apply(); else document.startViewTransition(apply);
 });
+cards.forEach((c,i)=>{c.style.viewTransitionName='card-'+i;c.style.setProperty('--d',i%4)});
+
+// signature moment: the name arrives letter by letter (Latin only; Arabic letters must stay joined)
+let letter=0;
+$$('h1 [data-l=en] i').forEach(i=>i.innerHTML=[...i.textContent].map(ch=>`<b style="--i:${letter++}">${ch}</b>`).join(''));
 
 // reveal on scroll + counting numbers
 if(!calm){
@@ -408,9 +439,9 @@ if(!calm){
     io.unobserve(e.target); e.target.classList.add('in');
     const n=e.target.querySelector('[data-count]'); if(!n) return;
     const end=+n.dataset.count; let t0;
-    requestAnimationFrame(function step(t){t0??=t;const p=Math.min((t-t0)/1200,1);n.textContent=Math.round(end*p);if(p<1)requestAnimationFrame(step)});
+    requestAnimationFrame(function step(t){t0??=t;const p=Math.min((t-t0)/900,1);n.textContent=Math.round(end*(1-(1-p)**3));if(p<1)requestAnimationFrame(step)});
   }),{threshold:.15});
-  $$('h2,.quote,.three article,.job,.cols>div,.stats>div,.big').forEach(el=>{el.classList.add('rv');io.observe(el)});
+  $$('h2,.quote,.three article,.job,.cols>div,.stats>div,.big,.card').forEach(el=>{el.classList.add('rv');io.observe(el)});
 }
 const bar=document.getElementById('bar');
 addEventListener('scroll',()=>bar.style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight)||0})`,{passive:true});
